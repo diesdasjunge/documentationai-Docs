@@ -1,0 +1,127 @@
+---
+title: Exploring Core Features
+description: Dive into the main capabilities of the platform, including tools for understanding types, centers, and profiles.
+---
+
+## Overview
+
+The Human Design System provides powerful tools to explore your unique energetic blueprint. You can generate personalized bodygraphs, analyze energy types, and delve into centers and profiles for deeper self-understanding. These features help you align with your design for better decision-making and life strategy.
+
+<Columns cols={3}>
+  <Card title="Chart Generation" icon="zap" href="/your-chart">
+    Create instant bodygraphs from birth data.
+  </Card>
+  <Card title="Energy Types" icon="users" href="/hd-types">
+    Discover Generator, Manifestor, Projector, and Reflector strategies.
+  </Card>
+  <Card title="Centers & Profiles" icon="settings" href="/hd-centers">
+    Explore the nine centers and twelve profiles in detail.
+  </Card>
+</Columns>
+
+## Chart Analysis Tools
+
+Start by generating your Human Design chart to unlock personalized insights. Follow these steps to analyze your bodygraph effectively.
+
+<Steps>
+  <Step title="Enter Birth Data" icon="user">
+    Provide your birth date, time, and location. The system uses precise ephemeris calculations for accuracy.
+  </Step>
+  <Step title="View Bodygraph" icon="image">
+    Visualize your chart with defined and undefined centers, channels, and gates highlighted.
+  </Step>
+  <Step title="Get Authority Insights" icon="lightbulb">
+    Identify your inner authority (e.g., Sacral, Emotional) for decision-making guidance.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Save your chart as a PDF or share it via link for easy access anytime.
+</Callout>
+
+## Type-Specific Resources
+
+Each energy type offers unique strategies. Use the tabs below to explore resources tailored to your type.
+
+<Tabs>
+  <Tab title="Generator" icon="zap">
+    Generators (70% of population) respond to life with Sacral sounds: uh-huh (yes), un-uh (no). Wait for gut responses before committing.
+
+    <Image
+      src="https://via.placeholder.com/600x400/fada6a/ffffff?text=Generator+Chart"
+      alt="Sample Generator bodygraph"
+      width="600"
+      height="400"
+    />
+  </Tab>
+  <Tab title="Manifestor" icon="rocket">
+    Manifestors initiate action. Inform others before acting to reduce resistance.
+
+    ```mermaid
+    graph TD
+        A[Life Event] --> B[Inform Others]
+        B --> C[Initiate]
+        C --> D[Impact]
+    ```
+  </Tab>
+  <Tab title="Projector" icon="eye">
+    Projectors guide others. Wait for invitations before sharing wisdom.
+  </Tab>
+</Tabs>
+
+## Centers and Profiles Exploration
+
+Dive deeper into the nine energy centers and twelve profiles. Centers represent life force hubs, while profiles describe your personality through life phases.
+
+<ExpandableGroup>
+  <Expandable title="Head Center" default-open="true">
+    The Head Center pressures you with inspiration and questions. Defined: mental pressure to answer; Undefined: amplify others' thoughts.
+  </Expandable>
+  <Expandable title="Sacral Center">
+    Key for Generators. Responds in the now with yes/no sounds.
+  </Expandable>
+  <Expandable title="1/3 Profile">
+    Investigators/Martyrs: Trial-and-error learning builds empirical wisdom.
+  </Expandable>
+</ExpandableGroup>
+
+## Personalized Insights and Use Cases
+
+Tailor insights to your life. For career decisions, check your Profile and Authority. In relationships, compare charts for compatibility.
+
+Here's a simple JavaScript example to fetch and display a chart via the API:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  async function getChart(birthData) {
+    const response = await fetch('https://api.example.com/chart', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer YOUR_TOKEN', 'Content-Type': 'application/json' },
+      body: JSON.stringify(birthData)
+    });
+    const chart = await response.json();
+    console.log(chart.type); // e.g., "Generator"
+  }
+  ```
+  ```python
+  import requests
+
+  birth_data = {"date": "1990-01-01", "time": "12:00", "location": "NYC"}
+  headers = {"Authorization": "Bearer YOUR_TOKEN"}
+  response = requests.post("https://api.example.com/chart", json=birth_data, headers=headers)
+  print(response.json()["type"])
+  ```
+</CodeGroup>
+
+<ParamField path="birthData" param-type="object" required="true">
+  JSON object with date, time, and location.
+</ParamField>
+
+<Columns cols={2}>
+  <Card title="Next: Types Guide" icon="book-open" href="/hd-types" horizontal>
+    Detailed type strategies and examples.
+  </Card>
+  <Card title="Your Chart" icon="chart" href="/your-chart" horizontal>
+    Generate and save your personal bodygraph.
+  </Card>
+</Columns>

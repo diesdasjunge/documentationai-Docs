@@ -1,0 +1,118 @@
+---
+title: Changelog
+description: Track the latest updates, new features, and improvements to the Human Design System platform.
+---
+
+## Recent Updates
+
+<Callout kind="info">
+  Check here for the latest releases of Human Design System. Each update includes new features for chart analysis, bug fixes for type calculations, and performance improvements.
+</Callout>
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "bugfix"]}>
+## New Features
+
+- Added Reflector type support with dedicated chart visualizations and strategy guides.
+- Introduced profile comparison tool to analyze 1/3 vs 2/4 profiles side-by-side.
+
+## Bug Fixes
+
+- Fixed incorrect channel connections in Root and Solar Plexus centers.
+- Resolved mobile rendering issues for Head and Ajna center displays.
+
+## Improvements
+
+- Enhanced loading speed for all nine centers by 40%.
+- Updated authority detection logic for more accurate Generator and Projector readings.
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["feature", "improvement"]}>
+## New Features
+
+- New G Center and Ego Center interactive diagrams with gate hover effects.
+- Added export functionality for personalized Human Design charts as PDF or image.
+
+## Improvements
+
+- Optimized database queries for faster profile lookups (1/3, 4/6, 5/1, etc.).
+- Improved UI contrast for Throat and Sacral center status indicators.
+
+## Bug Fixes
+
+- Corrected Spleen Center defined/undefined state toggling errors.
+- Fixed profile page navigation links for 6/2 and 6/3 profiles.
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["feature", "breaking"]}>
+## New Features
+
+- Launched initial support for all Human Design types: Generator, Manifestor, Projector, Reflector.
+- Added nine centers overview with individual pages for Head, Ajna, Throat, G, Ego, Solar Plexus, Sacral, Spleen, and Root.
+
+## Breaking Changes
+
+- Updated chart calculation API to use new gate numbering system—migrate existing integrations.
+
+## Improvements
+
+- Responsive design for all profile pages (1/3 through 6/3).
+- Added dark mode toggle for better accessibility.
+</Update>
+
+## Upgrade Process
+
+Follow these steps to update your Human Design System installation.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+    Export your existing charts and profiles.
+
+    ```
+    # Use the CLI tool
+    hdsystem backup --path ./backups
+    ```
+  </Step>
+  <Step title="Install Update" icon="download">
+    Fetch the latest version via package manager.
+
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install hdsystem@latest
+    ````
+    ````bash
+    yarn add hdsystem@latest
+    ````
+    </CodeGroup>
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+    Apply database changes for new centers and profiles.
+
+    ```
+    hdsystem migrate
+    ```
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Test chart generation for a Generator type.
+  </Step>
+</Steps>
+
+## What's Coming Next
+
+<Expandable title="Upcoming Features" default-open="false">
+  - Full channels database with 01-08 Inspiration channel and more.
+  - AI-powered Human Design readings integration.
+  - Community-shared chart templates.
+</Expandable>
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="book-open" href="/quickstart">
+    Get started with basic chart generation.
+  </Card>
+  <Card title="Types Guide" icon="users" href="/introduction">
+    Explore Generators, Manifestors, and more.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Found a bug or have a feature request? Submit it via our feedback form at https://humandesign.tools/feedback.
+</Callout>
